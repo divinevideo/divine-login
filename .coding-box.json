@@ -24,9 +24,9 @@
     },
     {
       "path": ".coding-box/rules.md",
-      "paths": ["src/**", "package.json", "package-lock.json", "tsconfig.json"],
+      "paths": ["src/**", "tests/**", "package.json", "package-lock.json", "tsconfig.json"],
       "description": "Offline npm checks, Biome lint, tsup bundle exports, and OAuth/Nostr signing security boundaries"
     }
   ],
-  "protectedTestPaths": ["tests/**"]
+  "protectedTestPaths": ["tests/**", "package.json", "package-lock.json", "tsconfig.json"]
 }

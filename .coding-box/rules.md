@@ -23,14 +23,12 @@ All three checks match `.github/workflows/ci.yml` and must pass without network 
 
 ## CI-Only Checks (Not Run Inside Coding-Box)
 
-- Semantic PR title validation (`.github/workflows/semantic_pr.yml`): use a Conventional Commits PR title such as `fix(deps): ...`, `fix: ...`, or `chore: ...`.
 - npm package publication (`prepublishOnly`) is not run in Coding-Box.
 
 ## Protected Test Paths and Diff Scope
 
-- Existing files under `tests/**` are protected (`protectedTestPaths`). Do not weaken, skip, or modify existing test files to make a failing check pass.
-- You may add a new test file under `tests/` when a bug fix or security remediation needs regression coverage.
-- Keep diffs tightly scoped to the issue: respect the 16 KiB patch and 500 changed-line budgets. Do not modify `.github/workflows/` or unrelated docs unless explicitly required.
+- Pre-existing files under `tests/**`, `package.json`, `package-lock.json`, and `tsconfig.json` are protected (`protectedTestPaths`). Do not weaken, skip, or modify existing test files to make a failing check pass; adding a new regression test file under `tests/` is allowed and does not trigger the Oracle Wall modification warning.
+- Keep diffs tightly scoped to the issue and avoid editing unrelated docs unless explicitly required.
 
 ## Security and Dependency Remediation Guidelines
 
