@@ -1,0 +1,32 @@
+{
+  "stack": "node",
+  "instance": "standard-2",
+  "lockfiles": ["package.json", "package-lock.json"],
+  "installCommand": "npm ci --ignore-scripts",
+  "checks": [
+    {
+      "name": "lint",
+      "command": "npm run lint"
+    },
+    {
+      "name": "test",
+      "command": "npx vitest run --no-cache"
+    },
+    {
+      "name": "build",
+      "command": "npm run build"
+    }
+  ],
+  "rules": [
+    {
+      "path": "AGENTS.md",
+      "description": "Repository context, trust boundary, and contribution rules"
+    },
+    {
+      "path": ".coding-box/rules.md",
+      "paths": ["src/**", "tests/**", "package.json", "package-lock.json", "tsconfig.json"],
+      "description": "Offline npm checks, Biome lint, tsup bundle exports, and OAuth/Nostr signing security boundaries"
+    }
+  ],
+  "protectedTestPaths": ["tests/**", "package.json", "package-lock.json", "tsconfig.json"]
+}
